@@ -1,11 +1,17 @@
 ---
 layout: archive
 permalink: /year-archive/
-title: "Blog posts"
+title: "Blog Posts"
 author_profile: true
 redirect_from:
-  - /wordpress/blog-posts/
+  - /blog/
 ---
+
+{% comment %}
+  Lists every post in the _posts folder, newest first, grouped by year.
+  To add a post, copy an existing file in _posts and rename it
+  YYYY-MM-DD-short-title.md (the date in the name is the post's date).
+{% endcomment %}
 
 {% include base_path %}
 {% capture written_year %}'None'{% endcapture %}

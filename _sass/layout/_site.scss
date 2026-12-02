@@ -1,0 +1,316 @@
+/* ==========================================================================
+   Styles for this site's own pages: About, Research, Outreach, Publications,
+   Talks and CV. Everything else comes from the Academic Pages theme.
+   ========================================================================== */
+
+/* Talk-type colors (Talks page). Change these to recolor the badges and key. */
+:root {
+  --talk-conference : #2f68a8;   /* national conferences  - blue  */
+  --talk-management : #23704a;   /* management meetings   - green */
+  --talk-academic   : #9c560e;   /* other academic talks  - amber */
+
+  /* Secondary text (venues, DOIs, years). The theme's light gray is too faint
+     over the see-through panel, so this is the main text color, slightly muted. */
+  --site-muted-text : color-mix(in srgb, var(--global-text-color) 75%, var(--global-bg-color));
+}
+
+/* ---------- Embedded videos (About, Outreach) ---------- */
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.5em 0 0.5em;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+/* Vertical video centered in the landscape player (size is set by the script on the Outreach page) */
+.video-embed--vertical iframe {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.video-fallback {
+  margin-top: 0;
+  font-size: $type-size-6;
+  color: var(--site-muted-text);
+}
+
+/* ---------- Research / Outreach: photo beside text ---------- */
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1em 2em;
+  align-items: start;
+  margin: 0 0 2.5em;
+  clear: both;
+
+  h2 {
+    margin-top: 0;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--global-border-color);
+  }
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+    /* every other section puts the photo on the right */
+    &:nth-of-type(even) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+
+      .feature__photo { order: 2; }
+    }
+  }
+}
+
+.feature__photo {
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 18em;   /* phones: keep tall photos from filling the screen */
+    object-fit: cover;
+    @include breakpoint($medium) { max-height: 30em; }
+    border-radius: 6px;
+  }
+}
+
+.feature__text p:last-child { margin-bottom: 0; }
+
+/* ---------- Publications ---------- */
+
+.pub-heading {
+  margin: 1.6em 0 0.6em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--global-border-color);
+  font-size: $type-size-4;
+}
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  margin: 0 0 1.1em;
+  font-size: $type-size-5;
+  line-height: 1.5;
+}
+
+.pub__title { font-weight: 600; }
+
+.pub__doi {
+  display: block;
+  font-size: $type-size-6;
+  color: var(--site-muted-text);
+  word-break: break-all;
+}
+
+.pub__tag {
+  display: inline-block;
+  padding: 0 0.5em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 1em;
+  font-size: $type-size-7;
+  vertical-align: 0.1em;
+}
+
+/* ---------- Talks ---------- */
+
+.talk-type--conference { --talk-color: var(--talk-conference); }
+.talk-type--management { --talk-color: var(--talk-management); }
+.talk-type--academic   { --talk-color: var(--talk-academic); }
+
+.talk-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 0 0 1.5em;
+}
+
+.talk-key__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.35em 0.9em;
+  border: 1px solid var(--talk-color, var(--global-border-color));
+  border-radius: 2em;
+  background: transparent;
+  color: var(--global-text-color);
+  font-family: inherit;
+  font-size: $type-size-6;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  &.is-on {
+    background: var(--talk-color, var(--global-text-color));
+    border-color: var(--talk-color, var(--global-text-color));
+    color: #fff;
+
+    .talk-dot { background: #fff; }
+  }
+
+  &[data-show="all"].is-on { color: var(--global-bg-color); }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-link-color);
+    outline-offset: 2px;
+  }
+}
+
+.talk-dot {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--talk-color);
+}
+
+.talk-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk {
+  margin: 0 0 1em;
+  padding: 0.6em 0 0.6em 1em;
+  border-left: 5px solid var(--talk-color);
+
+  p { margin: 0; }
+}
+
+.talk__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-bottom: 0.25em !important;
+}
+
+.talk__badge,
+.talk__invited {
+  display: inline-block;
+  padding: 0.05em 0.6em;
+  border-radius: 1em;
+  font-size: $type-size-7;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.talk__badge {
+  background: var(--talk-color);
+  color: #fff;
+}
+
+.talk__invited {
+  border: 1px solid var(--site-muted-text);
+  color: var(--global-text-color);
+}
+
+.talk__title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.talk__meta,
+.talk__authors {
+  font-size: $type-size-6;
+  color: var(--site-muted-text);
+}
+
+/* ---------- CV ---------- */
+
+.cv h2 {
+  margin: 2em 0 0.6em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--global-border-color);
+  font-size: $type-size-4;
+}
+
+.cv-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1.2em;
+  font-size: $type-size-6;
+}
+
+.cv-pdf {
+  display: inline-block;
+  padding: 0.35em 1em;
+  border: 1px solid var(--global-link-color);
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    background: var(--global-link-color);
+    color: var(--global-bg-color);
+  }
+}
+
+.cv-entry {
+  margin: 0 0 1.3em;
+
+  ul {
+    margin: 0.3em 0 0;
+    padding-left: 1.2em;
+    font-size: $type-size-6;
+  }
+
+  li { margin: 0.1em 0; }
+}
+
+.cv-entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1em;
+  margin: 0;
+  font-size: $type-size-5;
+}
+
+.cv-entry__years {
+  margin-left: auto;
+  padding-left: 1em;
+  color: var(--site-muted-text);
+  white-space: nowrap;
+}
+
+.cv-entry__sub {
+  margin: 0.1em 0 0;
+  font-size: $type-size-6;
+  color: var(--site-muted-text);
+}
+
+.cv-entry__details {
+  margin: 0.3em 0 0;
+  font-size: $type-size-6;
+}
+
+.cv-link { font-size: $type-size-5; }
+
+.cv-list {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: $type-size-6;
+
+  li { margin: 0 0 0.45em; }
+
+  .cv-entry__years { float: right; }
+}

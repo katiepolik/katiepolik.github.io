@@ -1,0 +1,69 @@
+---
+layout: single
+title: "Outreach"
+permalink: /outreach/
+author_profile: true
+---
+
+{% comment %}
+  Same layout as the Research page: one <section class="feature"> per project.
+  Photos live in images/outreach/.
+{% endcomment %}
+
+<section class="feature">
+  <figure class="feature__photo">
+    <img src="{{ '/images/outreach/art-shanty.jpg' | relative_url }}" alt="Visitors in winter coats on a frozen lake, peering into a dark shanty at the Art Shanty Projects in 2025." loading="lazy">
+  </figure>
+  <div class="feature__text">
+    <h2 id="art-shanty">Art Shanty Projects</h2>
+    <p>I led an activity that takes the public under the ice at the <a href="https://artshantyprojects.org/">Art Shanty Projects</a>, a public art village on a frozen lake, in 2025 and 2026, and I am leading it again in 2027. While life on land goes dormant in the winter, the under-ice lake environment is teeming with life. Visitors peered through a hole in the ice, collected their own water samples, and discovered what scientists can learn from lakes in the winter. They also had the opportunity to get up close and personal with the microscopic critters (algae and zooplankton) that support winter fish stocks.</p>
+    <p>Read more about our project in the <a href="https://doi.org/10.1002/lob.10697"><em>Limnology and Oceanography Bulletin</em></a>.</p>
+  </div>
+</section>
+
+<section class="feature">
+  <figure class="feature__photo">
+    <img src="{{ '/images/outreach/bell-museum-solution-studio.jpg' | relative_url }}" alt="A sign titled &ldquo;Sample Lake Nutrients&rdquo; at the Bell Museum's Solution Studio, with photos of lake fieldwork, above bins of building materials." loading="lazy">
+  </figure>
+  <div class="feature__text">
+    <h2 id="bell-museum">Bell Museum</h2>
+    <p>My research was featured as part of the Bell Museum's <a href="https://www.bellmuseum.umn.edu/solution-studio-2026/">Solution Studio</a> in 2026. Visitors were invited to try their hand at taking a &ldquo;sample&rdquo; from a distance. Similar to scooping water from the shore of a pond, they had to build a device to grab a ping-pong ball out of the air.</p>
+  </div>
+</section>
+
+{% comment %}
+  Vertical Facebook video shown inside a landscape (16:9) player with black bars.
+  data-ratio is the video's width / height (0.5625 = 9:16 phone video).
+  The script below sizes the Facebook player to fit the box height, so the whole
+  video shows instead of a cropped strip.
+{% endcomment %}
+<div class="video-embed video-embed--vertical" data-fb-video="https://www.facebook.com/watch/?v=1692033088603053" data-ratio="0.5625">
+  <iframe title="Bell Museum Solution Studio video" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<script>
+  (function () {
+    var box = document.querySelector(".video-embed--vertical");
+    if (!box) { return; }
+    var frame = box.querySelector("iframe");
+    var ratio = parseFloat(box.getAttribute("data-ratio")) || 0.5625;
+    var href = encodeURIComponent(box.getAttribute("data-fb-video"));
+    var lastW = 0;
+    function fit() {
+      box.style.minHeight = "";
+      /* Facebook's player can't be narrower than 220px, so tiny screens get a taller box. */
+      var w = Math.max(220, Math.floor(box.clientHeight * ratio));
+      var h = Math.round(w / ratio);
+      if (h > box.clientHeight) { box.style.minHeight = h + "px"; }
+      if (Math.abs(w - lastW) < 20) { return; }   /* don't reload the video for tiny resizes */
+      lastW = w;
+      frame.style.width = w + "px";
+      frame.style.height = h + "px";
+      frame.src = "https://www.facebook.com/plugins/video.php?href=" + href +
+                  "&show_text=false&width=" + w + "&height=" + h;
+    }
+    fit();
+    var t;
+    window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 250); });
+  })();
+</script>
+<p class="video-fallback">Video not showing? <a href="https://www.facebook.com/watch/?v=1692033088603053">Watch it on Facebook</a>.</p>

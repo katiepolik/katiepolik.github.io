@@ -1,0 +1,44 @@
+---
+layout: single
+title: "Research"
+permalink: /research/
+author_profile: true
+---
+
+{% comment %}
+  Each research topic is one <section class="feature">. The photo sits beside
+  the text on wide screens (alternating sides) and above it on phones.
+  Photos live in images/research/.
+{% endcomment %}
+
+<section class="feature">
+  <figure class="feature__photo">
+    <img src="{{ '/images/research/nutrient-removal.jpg' | relative_url }}" alt="Green, algae-rich lake water beside a boat's outboard motor." loading="lazy">
+  </figure>
+  <div class="feature__text">
+    <h2 id="nutrient-removal">Whole-Lake Nutrient Removal Experiments</h2>
+    <p>Nutrient limitation is often inferred from nutrient addition experiments, whether they are flask-sized or a whole lake. However, a frequent management goal is to predict how a lake will respond when nutrient loading is reduced. There is no guarantee that nutrient removal will produce the opposite of nutrient addition. For example, lake clarity may show a hysteresis response to phosphorus removal, based on the idea of alternative stable states.</p>
+    <p>My research asks: How does lake productivity change in response to nutrient removal? Does it respond differently if phosphorus, nitrogen, or both nutrients are removed? How does the history of eutrophication (or lack thereof) affect how the lake responds?</p>
+  </div>
+</section>
+
+<section class="feature">
+  <figure class="feature__photo">
+    <img src="{{ '/images/research/nitrogen-cycling.jpg' | relative_url }}" alt="Close-up of hands working a water sampler on a boat." loading="lazy">
+  </figure>
+  <div class="feature__text">
+    <h2 id="nitrogen-cycling">Nitrogen Cycling in Shallow Lakes</h2>
+    <p>Nutrient pollution degrades lake water quality, and most interventions to address it focus on controlling phosphorus. However, both phosphorus and nitrogen contribute to eutrophication, and their environmental cycles are linked. Understanding the drivers of nitrogen availability in shallow lakes is therefore critical for understanding eutrophication.</p>
+    <p>My work aims to understand which fates for nitrogen (assimilation by plants or algae, denitrification, or downstream flushing) dominate under different lake conditions. This understanding is also critical for limiting the export of nitrogen to more sensitive downstream coastal ecosystems.</p>
+  </div>
+</section>
+
+<section class="feature">
+  <figure class="feature__photo">
+    <img src="{{ '/images/research/water-quality-trends.jpg' | relative_url }}" alt="A water-quality sonde hanging from the side of a boat into a lake with a thick green surface layer." loading="lazy">
+  </figure>
+  <div class="feature__text">
+    <h2 id="water-quality-trends">Water Quality Trends</h2>
+    <p>Lake water quality trends are commonly assessed using a monotonic Seasonal Kendall test. However, over long timescales (10+ years), lake water quality rarely moves in one direction. My research uses generalized additive models (GAMs) to assess non-linear trends in lake water quality. GAMs allow me to uncover synchrony between lakes and test the importance of different drivers, such as lake morphometry and changes in watershed land use.</p>
+  </div>
+</section>

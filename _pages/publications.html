@@ -5,32 +5,45 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+{% comment %}
+  Each publication is one file in the _publications folder. To add one, copy an
+  existing file and change the fields. "date" only sets the order (newest first);
+  the page shows "year". Leave out "doi" and add  status: "in review"  for papers
+  that are not out yet.
+{% endcomment %}
+
+{% assign me = "<strong>Polik CA</strong>" %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign published = pubs | where_exp: "p", "p.status == nil" %}
+{% assign pending = pubs | where_exp: "p", "p.status != nil" %}
+
+<p>A full and up-to-date list is also on <a href="{{ site.author.googlescholar }}">my Google Scholar profile</a>.</p>
+
+{% if pending.size > 0 %}
+<h2 class="pub-heading">In review</h2>
+<ol class="pub-list">
+  {% for p in pending %}
+  <li class="pub">
+    <span class="pub__authors">{{ p.authors | replace: "Polik CA", me }}.</span>
+    <span class="pub__title">{{ p.title }}.</span>
+    <span class="pub__venue">In review.</span>
+  </li>
+  {% endfor %}
+</ol>
 {% endif %}
 
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
+{% assign years = published | group_by: "year" %}
+{% for y in years %}
+<h2 class="pub-heading">{{ y.name }}</h2>
+<ol class="pub-list">
+  {% for p in y.items %}
+  <li class="pub">
+    <span class="pub__authors">{{ p.authors | replace: "Polik CA", me }}.</span>
+    <a class="pub__title" href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>.
+    <span class="pub__venue"><em>{{ p.venue }}</em>.</span>
+    {% if p.kind %}<span class="pub__tag">{{ p.kind }}</span>{% endif %}
+    <span class="pub__doi">DOI: <a href="https://doi.org/{{ p.doi }}">{{ p.doi }}</a></span>
+  </li>
   {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+</ol>
+{% endfor %}

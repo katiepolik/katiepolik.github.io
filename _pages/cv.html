@@ -1,0 +1,71 @@
+---
+layout: archive
+title: "CV"
+permalink: /cv/
+author_profile: true
+redirect_from:
+  - /resume
+---
+
+{% comment %}
+  Most CV content lives in _data/cv.yml. Publications and talks are on their own
+  pages, so this page links to them instead of repeating them.
+{% endcomment %}
+
+{% assign cv = site.data.cv %}
+{% assign pub_count = site.publications | where_exp: "p", "p.status == nil" | size %}
+{% assign pending_count = site.publications | where_exp: "p", "p.status != nil" | size %}
+{% assign talk_count = site.talks | size %}
+
+<div class="cv">
+
+<div class="cv-top">
+  <a class="cv-pdf" href="{{ cv.pdf | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download CV (PDF)</a>
+  <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  <span>Department of Ecology, Evolution, and Behavior, University of Minnesota</span>
+</div>
+
+<h2>Education</h2>
+{% for e in cv.education %}
+<div class="cv-entry">
+  <p class="cv-entry__head"><span><strong>{{ e.degree }}</strong>, {{ e.institution }}, {{ e.location }}</span><span class="cv-entry__years">{{ e.years }}</span></p>
+  {% if e.notes %}<ul>{% for n in e.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endfor %}
+
+<h2>Research Experience</h2>
+{% for e in cv.research %}
+<div class="cv-entry">
+  <p class="cv-entry__head"><span><strong>{{ e.title }}</strong>, {{ e.org }}</span><span class="cv-entry__years">{{ e.years }}</span></p>
+  <p class="cv-entry__sub">{{ e.location }}{% if e.supervisor %} · {{ e.supervisor }}{% endif %}</p>
+  {% if e.details %}<p class="cv-entry__details">{{ e.details }}</p>{% endif %}
+</div>
+{% endfor %}
+
+<h2>Publications</h2>
+<p class="cv-link">{{ pub_count }} publications{% if pending_count > 0 %}, plus {{ pending_count }} in review{% endif %}. See the full list with links on the <a href="{{ '/publications/' | relative_url }}">Publications page</a>.</p>
+
+<h2>Presentations</h2>
+<p class="cv-link">{{ talk_count }} talks and posters at national conferences, management meetings, and other academic venues. See the full list on the <a href="{{ '/talks/' | relative_url }}">Talks page</a>.</p>
+
+<h2>Teaching</h2>
+<ul class="cv-list">
+  {% for t in cv.teaching %}<li>{{ t.name }}<span class="cv-entry__years">{{ t.years }}</span></li>{% endfor %}
+</ul>
+
+<h2>Service</h2>
+<ul class="cv-list">
+  {% for s in cv.service %}<li>{{ s.name }}<span class="cv-entry__years">{{ s.years }}</span></li>{% endfor %}
+</ul>
+
+<h2>Professional Development</h2>
+<ul class="cv-list">
+  {% for s in cv.professional_development %}<li>{{ s.name }}<span class="cv-entry__years">{{ s.years }}</span></li>{% endfor %}
+</ul>
+
+<h2>Funding</h2>
+<ul class="cv-list">
+  {% for f in cv.funding %}<li><strong>{{ f.name }}</strong>, {{ f.amount }}<span class="cv-entry__years">{{ f.years }}</span></li>{% endfor %}
+</ul>
+
+</div>

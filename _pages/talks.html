@@ -1,16 +1,71 @@
 ---
 layout: archive
-title: "Talks and presentations"
+title: "Talks"
 permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
+{% comment %}
+  Each talk is one file in the _talks folder. To add one, copy an existing file
+  and change the fields. "type" picks the color and must be one of:
+    conference   national or international scientific conference
+    management   meeting with lake / water managers
+    academic     other academic talk (seminars, chalk talks, ...)
+  "date" only sets the order (newest first); the page shows "year".
+{% endcomment %}
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
+{% assign me = "<strong>Polik CA</strong>" %}
+{% assign talks = site.talks | sort: "date" | reverse %}
+{% assign labels = "conference:National conference|management:Management meeting|academic:Academic talk" | split: "|" %}
 
-{% endif %}
+<div class="talk-key" role="group" aria-label="Show talks by type">
+  <button type="button" class="talk-key__btn is-on" data-show="all" aria-pressed="true">All talks</button>
+  <button type="button" class="talk-key__btn talk-type--conference" data-show="conference" aria-pressed="false"><span class="talk-dot"></span>National conferences</button>
+  <button type="button" class="talk-key__btn talk-type--management" data-show="management" aria-pressed="false"><span class="talk-dot"></span>Management meetings</button>
+  <button type="button" class="talk-key__btn talk-type--academic" data-show="academic" aria-pressed="false"><span class="talk-dot"></span>Other academic talks</button>
+</div>
 
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
+{% assign years = talks | group_by: "year" %}
+{% for y in years %}
+<section class="talk-year">
+<h2 class="pub-heading">{{ y.name }}</h2>
+<ul class="talk-list">
+  {% for t in y.items %}
+  {% assign label = "" %}
+  {% for l in labels %}{% assign pair = l | split: ":" %}{% if pair[0] == t.type %}{% assign label = pair[1] %}{% endif %}{% endfor %}
+  <li class="talk talk-type--{{ t.type }}" data-type="{{ t.type }}">
+    <p class="talk__tags">
+      <span class="talk__badge">{{ label }}</span>
+      {% if t.invited %}<span class="talk__invited">Invited</span>{% endif %}
+    </p>
+    <p class="talk__title">{{ t.title }}</p>
+    <p class="talk__meta">{{ t.venue }} · {{ t.format }}</p>
+    {% if t.authors != "Polik CA" %}<p class="talk__authors">{{ t.authors | replace: "Polik CA", me }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+</section>
 {% endfor %}
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll(".talk-key__btn");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var show = b.getAttribute("data-show");
+        buttons.forEach(function (o) {
+          var on = o === b;
+          o.classList.toggle("is-on", on);
+          o.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        document.querySelectorAll(".talk").forEach(function (t) {
+          t.hidden = show !== "all" && t.getAttribute("data-type") !== show;
+        });
+        /* Hide a year heading when none of its talks are showing. */
+        document.querySelectorAll(".talk-year").forEach(function (s) {
+          s.hidden = !s.querySelector(".talk:not([hidden])");
+        });
+      });
+    });
+  })();
+</script>
